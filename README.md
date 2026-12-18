@@ -6,6 +6,8 @@ These exports are hundreds of JSON and CSV files with a different layout for eve
 
 Works with **Claude Code, Claude.ai, ChatGPT, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI** and any agent that supports the open [Agent Skills](https://agentskills.io) format. The scripts are plain Python 3.9+ with no dependencies, and work offline. Not affiliated with Fitbit, Google, Samsung, Garmin, Apple, Oura, WHOOP or Strava; their names only say which exports it reads.
 
+**Guide and FAQ:** [lorchlabs.com/skills/fitness-data-exporter](https://lorchlabs.com/skills/fitness-data-exporter)
+
 ## What it reads
 
 | App | Export | What comes out |
@@ -25,13 +27,13 @@ Works with **Claude Code, Claude.ai, ChatGPT, OpenAI Codex, Cursor, GitHub Copil
 ### How do I export my Fitbit data to CSV or Excel?
 Download it from Google Takeout (tick only Fitbit), then `export.py takeout.zip --output fitness-export`. You get `daily.csv`, `workouts.csv`, `sleep.csv`, `body.csv` and `fitness-data.xlsx` with a tab for each. Fitbit's minute files are in UTC; the script moves them to your time zone from the export's profile, and uses the newer Takeout CSVs instead of the older JSON copies so nothing is counted twice.
 
-### How do I export Samsung Health data?
-Samsung Health > Settings > Download personal data. Pass the whole `samsunghealth_...` folder. Steps use Samsung's combined phone-and-watch total, exercise type codes become names (1002 = Running), and routes in `jsons/` become GPX files.
+### How do I export Samsung Health data to Excel?
+Samsung Health > Settings > Download personal data. Pass the whole `samsunghealth_...` folder. Steps use Samsung's combined phone-and-watch total, exercise type codes become names (1002 = Running), and routes in `jsons/` become GPX files. Open `fitness-data.xlsx` in Excel for a tab each of daily totals, workouts, sleep and body measurements.
 
 ### How do I save my Google Fit data before it shuts down?
 Google Takeout > Fit. `export.py` turns Daily activity metrics, All Sessions and the TCX workouts into one spreadsheet and GPX routes, with each workout at its local start time.
 
-### How do I get my Garmin data out, or move workouts to Strava?
+### How do I export Garmin data, or move workouts to Strava?
 Request Garmin's data export, then `export.py garmin.zip --only routes,workouts`. Activities get real units (Garmin stores centimeters, milliseconds and kilojoules), and the original FIT files inside the export become GPX files you can upload to Strava, Komoot or another app.
 
 ### How do I export Apple Health data to CSV?
