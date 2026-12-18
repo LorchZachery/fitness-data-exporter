@@ -86,9 +86,10 @@ def read(bundle, data, opts, entries):
             d = K.from_ms(r.get("day_time")).date() if K.num(r.get("day_time")) is not None else None
             data.set_day(LABEL, d, steps=r.get("count"), distance_m=r.get("distance"), calories_active=r.get("calorie"))
     else:
-        best = {}
+        best, devices = {}, set()
         for e in by.get("tracker.pedometer_day_summary", []):
             for r in _table(e):
+                devices.add(r.get("deviceuuid"))
                 t = K.from_ms(r.get("day_time"))
                 steps = K.num(r.get("step_count"))
                 if t is None or steps is None:
@@ -97,7 +98,7 @@ def read(bundle, data, opts, entries):
                     best[t.date()] = {"steps": steps, "distance_m": r.get("distance"),
                                       "calories_active": r.get("calorie"),
                                       "active_min": (K.num(r.get("active_time")) or 0) / 60000.0 or None}
-        if len(set(r.get("deviceuuid") for e in by.get("tracker.pedometer_day_summary", []) for r in _table(e))) > 1:
+        if len(devices) > 1:
             data.note(LABEL, "Steps were counted by more than one device; each day uses the device with the most "
                              "steps (Samsung Health's combined total was not in the export).")
         for d, v in best.items():

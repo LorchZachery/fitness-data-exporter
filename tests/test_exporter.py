@@ -379,6 +379,14 @@ class TestScripts(unittest.TestCase):
         gpx = text(os.path.join(out, "routes/2025-05-02_0851_running.gpx"))
         self.assertIn("<type>Running</type>", gpx)
 
+    def test_overwrite_reports_routes_from_an_earlier_run(self):
+        out = os.path.join(self.tmp, "r")
+        self.assertEqual(run("export.py", fx("strava-export.zip"), "-o", out)[0], 0)
+        code, stdout, err = run("export.py", fx("garmin-export.zip"), "-o", out, "--overwrite")
+        self.assertEqual(code, 0, err)
+        self.assertIn("older file(s) in routes/ are not from this run", stdout)
+        self.assertIn("older file(s) in routes/", text(os.path.join(out, "report.md")))
+
     def test_export_refuses_overwrite(self):
         out = os.path.join(self.tmp, "o")
         self.assertEqual(run("export.py", fx("whoop"), "-o", out)[0], 0)

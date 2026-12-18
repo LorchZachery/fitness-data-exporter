@@ -110,6 +110,10 @@ def main():
             tracks.write_gpx(w.route, os.path.join(out, rel), name=f"{w.type} {w.start:%Y-%m-%d %H:%M}",
                              wtype=w.type)
         made.append(("routes/", len(route_files)))
+        old = sorted(set(os.listdir(os.path.join(out, "routes"))) - {r[len("routes/"):] for r in route_files.values()})
+        if old:   # left from an earlier run; not deleted, so nothing of the user's is lost
+            data.notes.append(f"{len(old)} older file(s) in routes/ are not from this run (e.g. {old[0]}); "
+                              "move them away if you upload the whole folder.")
     report = _report(data, u, month, made)
     if "report" in only:
         with open(os.path.join(out, "report.md"), "w", encoding="utf-8") as f:
