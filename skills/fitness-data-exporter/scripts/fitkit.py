@@ -322,7 +322,7 @@ DAY_KIND = {k: kind for k, _, kind in DAY_FIELDS}
 
 class Workout:
     __slots__ = ("source", "start", "end", "type", "name", "duration_s", "moving_s", "distance_m", "calories",
-                 "avg_hr", "max_hr", "steps", "ascent_m", "route", "route_name", "id", "notes", "file")
+                 "avg_hr", "max_hr", "steps", "ascent_m", "route", "id", "notes", "file")
 
     def __init__(self, source, start, **kw):
         self.source = source
@@ -490,13 +490,12 @@ def source_modules():
     return [src_fitbit, src_googlefit, src_samsung, src_garmin, src_apple, src_oura, src_whoop, src_strava, src_files]
 
 
-def load(paths, tz=None, routes=True, heart_rate=False):
+def load(paths, tz=None, routes=True):
     """Read every input. Returns (Data, Bundle). tz is an IANA name or None (each export's own zone)."""
     bundle = Bundle(paths)
     data = Data()
     data.notes.extend(bundle.notes)
-    opts = {"tz": get_tz(tz) if tz else None, "tz_name": tz, "routes": routes, "heart_rate": heart_rate,
-            "used": set()}
+    opts = {"tz": get_tz(tz) if tz else None, "tz_name": tz, "routes": routes, "used": set()}
     if tz and opts["tz"] is None:
         raise FitError(f"unknown time zone {tz!r}; use a name like America/Denver or Europe/Berlin")
     found = False
