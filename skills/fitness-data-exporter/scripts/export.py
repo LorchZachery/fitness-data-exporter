@@ -48,9 +48,11 @@ def main():
     if not any(data.counts().get(k) for k in ("days", "workouts", "sleeps", "body")):
         raise K.FitError("nothing to export in the chosen dates or sources")
 
-    planned = []
     tables = {}
-    if "daily" in only:
+    want = set(only)
+    if "xlsx" in only and not only & {"daily", "workouts", "sleep", "body", "summary"}:
+        want |= {"daily", "workouts", "sleep", "body", "summary"}   # --only xlsx: a full workbook, no CSVs
+    if "daily" in want:
         tables["daily"] = O.daily_table(data, u)
     route_files = {}
     if "routes" in only:
@@ -64,18 +66,19 @@ def main():
                 name, n = f"{base}_{n}.gpx", n + 1
             used.add(name)
             route_files[i] = "routes/" + name
-    if "workouts" in only:
+    if "workouts" in want:
         tables["workouts"] = O.workouts_table(data, u, route_files)
-    if "sleep" in only:
+    if "sleep" in want:
         tables["sleep"] = O.sleep_table(data)
-    if "body" in only:
+    if "body" in want:
         tables["body"] = O.body_table(data, u)
     month = O.summarize(data, u, "month")
-    if "summary" in only:
+    if "summary" in want:
         cols = [(k, h.format(d=u.dist, w=u.weight)) for k, h in O.SUMMARY_COLS]
         tables["summary_by_month"] = O._keep([h for _, h in cols], [[r.get(k) for k, _ in cols] for r in month])
 
-    files = [f"{k}.csv" for k, (h, rows) in tables.items() if rows]
+    csvs = {k: v for k, v in tables.items() if v[1] and k.split("_")[0] in only}
+    files = [f"{k}.csv" for k in csvs]
     if "xlsx" in only:
         files.append("fitness-data.xlsx")
     if "report" in only:
@@ -87,10 +90,9 @@ def main():
                          "another --output folder")
     os.makedirs(out, exist_ok=True)
     made = []
-    for k, (h, rows) in tables.items():
-        if rows:
-            tablekit.write_csv(os.path.join(out, f"{k}.csv"), h, rows)
-            made.append((f"{k}.csv", len(rows)))
+    for k, (h, rows) in csvs.items():
+        tablekit.write_csv(os.path.join(out, f"{k}.csv"), h, rows)
+        made.append((f"{k}.csv", len(rows)))
     if "xlsx" in only:
         sheets = []
         names = {"summary_by_month": "By month", "daily": "Daily", "workouts": "Workouts", "sleep": "Sleep", "body": "Weight"}

@@ -63,11 +63,13 @@ def read(bundle, data, opts, roots):
 
 def _read_root(bundle, data, opts, root, label):
     pre = (root + "/") if root else ""
-    mine = [e for e in bundle.entries if e.name.startswith(pre)]
+    # root "" (a Fitbit folder passed directly): only that folder's files, not other inputs passed with it
+    mine = [e for e in bundle.entries if (e.name.startswith(pre) if root else e.name.split("/", 1)[0].lower() in FOLDERS)]
     for e in mine:
         opts["used"].add(e.name)
     low = {e: e.name[len(pre):].lower() for e in mine}
-    takeout = "takeout" in root.lower() or any("_googledata/" in v for v in low.values())
+    takeout = "takeout" in root.lower() or any("_googledata/" in v or v.startswith("global export data/")
+                                               for v in low.values())   # 'Global Export Data' is Takeout-only
     profile = next((e for e in mine if low[e].rsplit("/", 1)[-1] == "profile.csv"), None)
     tz, tzname, height_cm = opts["tz"], opts["tz_name"], None
     if profile:

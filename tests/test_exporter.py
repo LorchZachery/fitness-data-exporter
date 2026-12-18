@@ -104,6 +104,23 @@ class TestFitbit(unittest.TestCase):
         b = d.body[0]
         self.assertEqual((b.weight_kg, b.body_fat_pct), (80.0, 21.5))
 
+    def test_unzipped_takeout_fitbit_folder_without_googledata(self):
+        # pre-2025 Takeouts have no _GoogleData folders; passing Takeout/Fitbit must still read exercise as UTC
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        zipfile.ZipFile(fx("fitbit-takeout.zip")).extractall(tmp)
+        shutil.rmtree(os.path.join(tmp, "Takeout", "Fitbit", "Physical Activity_GoogleData"))
+        d, _ = K.load([os.path.join(tmp, "Takeout", "Fitbit")])
+        self.assertEqual([w for w in d.workouts if w.type == "Run"][0].start, dt.datetime(2025, 3, 1, 9, 0))
+
+    def test_fitbit_folder_passed_with_workout_file_keeps_the_file(self):
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        zipfile.ZipFile(fx("fitbit-takeout.zip")).extractall(tmp)
+        d, _ = K.load([os.path.join(tmp, "Takeout", "Fitbit", "Global Export Data"), fx("real-edge-820-bike.fit")])
+        self.assertEqual(sum(w.source == "Workout files" for w in d.workouts), 1)
+        self.assertEqual(sum(w.source == "Fitbit" for w in d.workouts), 2)
+
     def test_weight_unit_from_bmi(self):
         import src_fitbit
         self.assertAlmostEqual(src_fitbit._weight_kg(159.8, 23.7, 175)[0], 72.48, 1)   # pounds
@@ -318,6 +335,15 @@ class TestScripts(unittest.TestCase):
 
     def tearDown(self):
         shutil.rmtree(self.tmp)
+
+    def test_only_xlsx_is_a_full_workbook(self):
+        out = os.path.join(self.tmp, "x")
+        code, _, err = run("export.py", fx("garmin-export.zip"), "-o", out, "--only", "xlsx")
+        self.assertEqual(code, 0, err)
+        self.assertEqual(os.listdir(out), ["fitness-data.xlsx"])
+        wb = zipfile.ZipFile(os.path.join(out, "fitness-data.xlsx")).read("xl/workbook.xml").decode()
+        for tab in ("By month", "Daily", "Workouts", "About"):
+            self.assertIn(f'name="{tab}"', wb)
 
     def test_info_markdown_and_json(self):
         code, out, err = run("info.py", fx("garmin-export.zip"), fx("samsung"))
