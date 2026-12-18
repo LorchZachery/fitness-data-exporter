@@ -1,0 +1,18 @@
+{
+  "name": "fitness-data-exporter",
+  "owner": {
+    "name": "Lorch Labs LLC",
+    "url": "https://lorchlabs.com"
+  },
+  "metadata": {
+    "description": "Fitness data exporter skill: Fitbit, Samsung Health, Google Fit, Garmin, Apple Health, Oura, WHOOP and Strava exports to CSV, Excel and GPX."
+  },
+  "plugins": [
+    {
+      "name": "fitness-data-exporter",
+      "source": "./",
+      "version": "1.0.0",
+      "description": "Convert fitness tracker and health app exports to clean CSV and Excel (steps, heart rate, sleep, workouts, weight), GPX routes and a summary report."
+    }
+  ]
+}

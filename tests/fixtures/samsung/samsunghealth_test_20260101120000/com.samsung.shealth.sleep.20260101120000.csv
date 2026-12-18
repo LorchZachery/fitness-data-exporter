@@ -1,0 +1,4 @@
+com.samsung.shealth.sleep,6311013,7
+efficiency,sleep_score,sleep_duration,com.samsung.health.sleep.start_time,com.samsung.health.sleep.time_offset,com.samsung.health.sleep.end_time,com.samsung.health.sleep.datauuid,
+91.0,82,420,2025-04-30 21:00:00.000,UTC+0200,2025-05-01 05:00:00.000,sl1,
+0,0,,2025-05-02 11:00:00.000,UTC+0200,2025-05-02 11:40:00.000,sl2,

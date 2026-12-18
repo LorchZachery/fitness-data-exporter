@@ -1,0 +1,4 @@
+com.samsung.shealth.exercise,6311013,7
+title,total_calorie,com.samsung.health.exercise.duration,com.samsung.health.exercise.location_data,com.samsung.health.exercise.start_time,com.samsung.health.exercise.exercise_type,com.samsung.health.exercise.mean_heart_rate,com.samsung.health.exercise.max_heart_rate,com.samsung.health.exercise.distance,com.samsung.health.exercise.calorie,com.samsung.health.exercise.time_offset,com.samsung.health.exercise.altitude_gain,com.samsung.health.exercise.end_time,com.samsung.health.exercise.datauuid,
+Morning run,0.1,1800000,ex1.com.samsung.health.exercise.location_data.json,2025-05-01 05:00:00.000,1002,155.0,172.0,5012.5,350.5,UTC+0200,21.0,2025-05-01 05:30:00.000,ex1,
+,0.1,600000,,2025-05-02 16:00:00.000,0,0,0,0,60.0,UTC+0200,0,2025-05-02 16:10:00.000,ex2,

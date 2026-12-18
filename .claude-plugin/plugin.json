@@ -1,0 +1,31 @@
+{
+  "name": "fitness-data-exporter",
+  "version": "1.0.0",
+  "description": "Fitness data exporter: Fitbit (Google Takeout), Samsung Health, Google Fit, Garmin Connect, Apple Health, Oura, WHOOP and Strava exports to clean CSV and Excel (daily steps, heart rate, sleep, workouts, weight), GPX routes for every GPS workout, and a summary report. Tested Python scripts, offline.",
+  "author": {
+    "name": "Lorch Labs LLC",
+    "url": "https://lorchlabs.com"
+  },
+  "homepage": "https://github.com/LorchZachery/fitness-data-exporter",
+  "repository": "https://github.com/LorchZachery/fitness-data-exporter",
+  "license": "MIT",
+  "keywords": [
+    "fitness data export",
+    "export fitbit data",
+    "fitbit data export to csv",
+    "fitbit google takeout",
+    "samsung health export",
+    "export samsung health data",
+    "google fit export",
+    "google fit takeout",
+    "garmin data export",
+    "garmin export to csv",
+    "apple health export",
+    "apple health export to csv",
+    "oura data export",
+    "whoop data export",
+    "strava export to gpx",
+    "health data to excel",
+    "fit to gpx"
+  ]
+}

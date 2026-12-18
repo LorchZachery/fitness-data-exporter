@@ -1,0 +1,3 @@
+id;average_breath;average_heart_rate;average_hrv;awake_time;bedtime_end;bedtime_start;day;deep_sleep_duration;efficiency;latency;light_sleep_duration;lowest_heart_rate;rem_sleep_duration;time_in_bed;total_sleep_duration;type
+m1;15.1;58.2;45;2400;2025-09-14T06:30:00.000-06:00;2025-09-13T22:00:00.000-06:00;2025-09-14;5400;92;300;14400;50;6600;30600;26400;long_sleep
+m2;15.0;60;40;300;2025-09-14T15:40:00.000-06:00;2025-09-14T15:00:00.000-06:00;2025-09-14;0;88;100;1800;55;300;2400;2100;late_nap

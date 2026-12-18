@@ -1,0 +1,13 @@
+[
+  {
+    "logId": 1,
+    "activityName": "Bike",
+    "calories": 300,
+    "duration": 3600000,
+    "activeDuration": 3500000,
+    "startTime": "06/01/21 18:00:00",
+    "distance": 10.0,
+    "distanceUnit": "Mile",
+    "averageHeartRate": 130
+  }
+]

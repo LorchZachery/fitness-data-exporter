@@ -1,0 +1,6 @@
+com.samsung.shealth.step_daily_trend,6311013,7
+binning_data,update_time,create_time,source_pkg_name,source_type,count,speed,distance,calorie,deviceuuid,pkg_name,datauuid,day_time,
+,,,com.sec.android.app.shealth,-2,8000,1.2,6100.5,310.2,VfS0qUERdZ,,a1,1746057600000,
+,,,com.sec.android.app.shealth,0,5000,1.2,3800.0,200.0,phone1,,a2,1746057600000,
+,,,com.sec.android.app.shealth,18,6000,1.2,4500.0,230.0,watch1,,a3,1746057600000,
+,,,com.sec.android.app.shealth,-2,12000,1.2,9000.0,450.0,VfS0qUERdZ,,a4,1746144000000,
