@@ -408,7 +408,7 @@ class TestScripts(unittest.TestCase):
         self.assertEqual(run("info.py", fx("whoop"), "--from", "2025-13-01")[0], 1)
         self.assertEqual(run("info.py", fx("whoop"), "--tz", "Mars/Base")[0], 1)
         self.assertEqual(run("export.py", fx("whoop"), "--only", "pdf")[0], 1)
-        self.assertEqual(run("info.py")[0], 2)
+        self.assertEqual(run("export.py")[0], 2)
         code, out, _ = run("info.py", "/nope.zip", "--json")
         self.assertEqual(code, 1)
         self.assertIn("error", json.loads(out))

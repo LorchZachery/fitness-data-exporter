@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.9+ standard library. Works offline; no account, no upload, no API key.
 metadata:
   author: Lorch Labs LLC
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Fitness Data Exporter
@@ -26,7 +26,9 @@ If the user has no export yet, give the steps for their app from `references/get
 
 ## Running the scripts
 
-Scripts are in `scripts/` next to this file and need only Python 3.9+. Every script has `--help`, prints a markdown report by default and JSON with `--json`. Exit code 0 is success; 1 is bad input (the message says why); 2 is a mistyped option.
+Scripts are in `scripts/` next to this file and need only Python 3.9+. Every script has `--help`, prints a markdown report by default and JSON with `--json`. Exit code 0 is success; 1 is bad input (the message says why); 2 is a mistyped option. On Windows, use `py` (or `python`) if `python3` isn't found.
+
+**The user didn't say where the file is?** Don't ask for a path. Run `info.py` with no file (or `find_files.py`, with a folder to look in another place): it lists the likely files in Downloads, Desktop and Documents, newest first, with the next command. Name the one you are about to use, so the user can say if it's the wrong one. It reads only file names and the names inside zips.
 
 Inputs: the `.zip` exactly as downloaded (zips inside zips are opened), the unzipped folder, or files. Several inputs at once are fine, also from different apps; each keeps its own Source column and they are never added together. Common options: `--from YYYY-MM-DD`, `--until YYYY-MM-DD`, `--source fitbit,garmin`, `--units metric|imperial`, `--tz America/Denver` (for exports stored in UTC: Strava, loose FIT files, and Fitbit Takeouts with no time zone in the profile; info.py says when it's needed).
 

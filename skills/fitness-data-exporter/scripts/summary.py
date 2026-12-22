@@ -4,10 +4,12 @@ distance, active minutes, resting heart rate, HRV, sleep, workouts and weight, o
 Also lists personal bests and workouts by type. Changes nothing.
 """
 import json
+import os
 import sys
 
-import fitkit as K
-import outputs as O
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # works with python3 -I too
+import fitkit as K  # noqa: E402
+import outputs as O  # noqa: E402
 
 
 def main():
@@ -47,4 +49,7 @@ def main():
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr):  # Windows pipes default to cp1252, which can't print emoji
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(K.run(main))

@@ -17,7 +17,7 @@ import re
 import sys
 import zipfile
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 MIN_ROUTE_M = 50           # GPS tracks shorter than this (stray fixes at the gym) are not routes
 M_PER_MI = 1609.344
 KG_PER_LB = 0.45359237
@@ -581,9 +581,9 @@ class Parser(argparse.ArgumentParser):
         self.exit(2, f"{self.prog}: error: {message}\n")
 
 
-def parser(description, epilog=None):
+def parser(description, epilog=None, nargs="+"):
     p = Parser(description=description, epilog=epilog, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("inputs", nargs="+", help="export .zip files, unzipped folders, or FIT/TCX/GPX files")
+    p.add_argument("inputs", nargs=nargs, help="export .zip files, unzipped folders, or FIT/TCX/GPX files")
     p.add_argument("--from", dest="date_from", metavar="YYYY-MM-DD", help="first date to include")
     p.add_argument("--until", metavar="YYYY-MM-DD", help="last date to include")
     p.add_argument("--source", help="only these sources (comma list, e.g. fitbit,garmin)")
