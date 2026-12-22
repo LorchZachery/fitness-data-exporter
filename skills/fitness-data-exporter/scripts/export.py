@@ -11,10 +11,11 @@ import os
 import re
 import sys
 
-import fitkit as K
-import outputs as O
-import tablekit
-import tracks
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # works with python3 -I too
+import fitkit as K  # noqa: E402
+import outputs as O  # noqa: E402
+import tablekit  # noqa: E402
+import tracks  # noqa: E402
 
 PARTS = ("daily", "workouts", "sleep", "body", "summary", "xlsx", "routes", "report")
 
@@ -166,4 +167,7 @@ def _report(data, u, month, made):
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr):  # Windows pipes default to cp1252, which can't print emoji
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(K.run(main))

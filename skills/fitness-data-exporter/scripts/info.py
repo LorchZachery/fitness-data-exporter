@@ -7,15 +7,21 @@ Apple Health, Oura, WHOOP and Strava exports, plus loose FIT, TCX and GPX workou
 downloaded, the unzipped folder, or files.
 """
 import json
+import os
 import sys
 
-import fitkit as K
-import outputs as O
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # works with python3 -I too
+import fitkit as K  # noqa: E402
+import outputs as O  # noqa: E402
 
 
 def main():
-    p = K.parser(__doc__.split("\n\n")[0], "Example: python3 info.py ~/Downloads/takeout-20251227.zip")
+    p = K.parser(__doc__.split("\n\n")[0], "Example: python3 info.py ~/Downloads/takeout-20251227.zip\n"
+                 "With no input it lists the likely exports in Downloads and Desktop.", nargs="*")
     args = p.parse_args()
+    if not args.inputs:
+        import find_files
+        return find_files.main(["--json"] if args.json else [])
     start, until = K.dates(args)
     data, _ = K.load(args.inputs, tz=args.tz, routes=True)
     data.filter(start, until, [s.strip().lower() for s in args.source.split(",")] if args.source else None)
@@ -65,4 +71,7 @@ def main():
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr):  # Windows pipes default to cp1252, which can't print emoji
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(K.run(main))
